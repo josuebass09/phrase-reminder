@@ -18,7 +18,7 @@
     "users": "tsx --env-file=.env src/users.ts"
   },
   "dependencies": {
-    "@hono/node-server": "^1.13.0",
+    "@hono/node-server": "^2.1.12",
     "hono": "^4.6.0",
     "pg": "^8.13.0",
     "web-push": "^3.6.7"
