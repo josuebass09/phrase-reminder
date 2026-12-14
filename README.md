@@ -1,10 +1,31 @@
 # Phrase Reminder
 
+[![CI](https://github.com/josuebass09/phrase-reminder/actions/workflows/ci.yml/badge.svg)](https://github.com/josuebass09/phrase-reminder/actions/workflows/ci.yml)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Node.js 22](https://img.shields.io/badge/Node.js-22-5FA04E?logo=nodedotjs&logoColor=white)
+![Hono](https://img.shields.io/badge/Hono-E36002?logo=hono&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Save English phrases from your phone or computer. Each day, at the time you pick in the app's settings, get a push notification with phrases that are at least 14 days old (3 by default, at 12:00 Costa Rica time). Tapping it opens the app, where the Today section shows those phrases in full.
 
 This repository is the API and the daily reminder job. The app people use lives in [phrase-reminder-app](https://github.com/josuebass09/phrase-reminder-app). Each user has their own phrases and devices, and logs in with an email and password.
 
 The design and scope are in [docs/ideas/phrase-reminder.md](docs/ideas/phrase-reminder.md).
+
+## How it fits together
+
+```mermaid
+flowchart LR
+    App[React PWA<br/>phrase-reminder-app] -->|REST + bearer token| API[Hono API<br/>this repository]
+    API --> DB[(PostgreSQL)]
+    Cron[Reminder job<br/>every 15 min] --> DB
+    Cron -->|Web Push| Devices[Phones and computers]
+    Devices -->|tap opens Today| App
+    API -->|suggestions and explanations| LLM[Groq LLM]
+    API -->|pronunciation score| Whisper[Groq Whisper]
+    API -->|Spanish translation| MyMemory[MyMemory]
+```
 
 ## Run the tests
 
