@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@hono/node-server": "^2.1.12",
-    "hono": "^4.6.0",
+    "hono": "^5.0.3",
     "pg": "^8.13.0",
     "web-push": "^3.6.7"
   },
